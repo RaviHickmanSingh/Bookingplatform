@@ -6,6 +6,8 @@ import { routes } from './utils/routes';
 import { bookingDateHelper } from './utils/helpers';
 import { faker } from '@faker-js/faker';
 
+test.use({ trace: 'on' });
+
 test.describe('Booking in the past', { tag: '@defect',
     annotation: {
         type: 'defect',
@@ -16,7 +18,7 @@ test.describe('Booking in the past', { tag: '@defect',
         await page.goto(routes.lakeview);
         await dashboardPage.clickBook();
     });
-    test.use({ storageState: 'playwright/.auth/user.json' });
+    test.use({ storageState: 'playwright/.auth/user.json'});
     test.fail('Booking journey past', async ({ page, bookingPage }) => {
         await expect(page).toHaveURL(routes.bookings);
         await bookingPage.doBooking(bookingDateHelper.date2);
@@ -30,7 +32,7 @@ test.describe('Registering without a slug', { tag: '@defect',
         description: 'DEF-007 Registering without a slug - dashboard does not show up '
     }
 }, () => {
-    test.use({ storageState: { cookies: [], origins: [] } });
+    test.use({ storageState: { cookies: [], origins: [] }});
     test.beforeEach(async ({ page}) => {
         await page.goto(routes.home);
         await page.waitForLoadState();
@@ -47,4 +49,3 @@ test.describe('Registering without a slug', { tag: '@defect',
         await expect(page).toHaveURL(routes.lakeview);
     });
 })
-
