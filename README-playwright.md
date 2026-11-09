@@ -54,17 +54,17 @@ npm run report
 
 Run API tests tagged `@api`:
 ```bash
-npx playwright test --grep @api
+npx run test:api
 ```
 
 Run tests in Firefox:
 ```bash
-npx playwright test --project=firefox
+npx run test:firefox
 ```
 
 Run tests in mobile Chrome emulation (if your project is named `mobile-chromium`) go into the config and uncomment `Mobile Chrome` and change it to `mobile-chromium` if its not already done:
 ```bash
-npx playwright test --project=mobile-chromium
+npx run test:mobile
 ```
 
 Defect tests tagged `@defect`:

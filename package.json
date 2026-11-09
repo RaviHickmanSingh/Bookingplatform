@@ -13,7 +13,7 @@
     "codegen": "playwright codegen",
     "report": "playwright show-report",
     "test:api": "playwright test --grep @api",
-    "test:defect": "paywright test --grep @defect",
+    "test:defect": "playwright test --grep @defect",
     "test:firefox": "playwright test --project=firefox",
     "test:mobile": "playwright test --project=mobile-chromium",
     "dev": "next dev",
